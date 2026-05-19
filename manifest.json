@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "Test Extension",
+    "version": "1.0",
+    "description": "A test extension for demonstration purposes.",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "test-extension@example.com"
+        }
+    },
+    "permissions": [
+        "tabs",
+        "scripting",
+        "activeTab"
+    ],
+    "action": {
+        "default_title": "Test Extension",
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "all_frames": true,
+            "matches": ["<all_urls>"],
+            "js": ["handler.js"]
+        }
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "scripts": ["background.js"]
+    }
+}
