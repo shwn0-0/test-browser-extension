@@ -3,12 +3,12 @@ const schedule = {
     end: 18 * 60,
     rules: [
         {
-            pattern: new URLPattern({ hostname: "x.com" }),
             action: "close",
+            pattern: new URLPattern({ hostname: "x.com" }),
         },
         {
-            pattern: new URLPattern({ hostname: "www.youtube.com", pathname: "/shorts/*" }),
             action: "redirect",
+            pattern: new URLPattern({ hostname: "www.youtube.com", pathname: "/shorts/*" }),
             to: "https://www.youtube.com"
         }
     ],
@@ -36,6 +36,6 @@ browser.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
             url: activeRule.to
         })
     }
-}, { properties: ["url"] } );
+}, { properties: ["url"] });
 
 console.log("Background script loaded");
